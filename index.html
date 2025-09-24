@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intermediate Spreadsheets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .lesson-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        th {
+            background-color: #f9fafb;
+            font-weight: 600;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .code-block {
+            background-color: #1f2937;
+            color: #f9fafb;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            white-space: pre;
+        }
+    </style>
+</head>
+<body class="p-6 md:p-12">
+    <div class="container mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-800">Intermediate Spreadsheets: More Complex Formulas</h1>
+            <p class="mt-2 text-lg text-gray-600">Grade 8 Computer Education - Week 10</p>
+        </header>
+
+        <main class="space-y-8">
+            <div class="lesson-card">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Sample Data: Quiz Scores</h2>
+                <p class="text-gray-600 mb-6">Let's start with a simple table of student quiz scores. This is where all our formulas will be applied.</p>
+
+                <div class="overflow-x-auto rounded-lg shadow-sm">
+                    <table id="data-table" class="bg-gray-50 border border-gray-200">
+                        <thead class="bg-gray-200 text-gray-700">
+                            <tr>
+                                <th class="py-3 px-4 rounded-tl-lg">Student Name</th>
+                                <th class="py-3 px-4">Quiz 1</th>
+                                <th class="py-3 px-4">Quiz 2</th>
+                                <th class="py-3 px-4">Quiz 3</th>
+                                <th class="py-3 px-4">Quiz 4</th>
+                                <th class="py-3 px-4">Quiz 5</th>
+                                <th class="py-3 px-4">Average Score</th>
+                                <th class="py-3 px-4 rounded-tr-lg">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="py-3 px-4">Juan</td>
+                                <td class="py-3 px-4">85</td>
+                                <td class="py-3 px-4">92</td>
+                                <td class="py-3 px-4">78</td>
+                                <td class="py-3 px-4">88</td>
+                                <td class="py-3 px-4">95</td>
+                                <td class="py-3 px-4" id="avg-juan"></td>
+                                <td class="py-3 px-4" id="status-juan"></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">Maria</td>
+                                <td class="py-3 px-4">65</td>
+                                <td class="py-3 px-4">70</td>
+                                <td class="py-3 px-4">72</td>
+                                <td class="py-3 px-4">80</td>
+                                <td class="py-3 px-4">75</td>
+                                <td class="py-3 px-4" id="avg-maria"></td>
+                                <td class="py-3 px-4" id="status-maria"></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">Jose</td>
+                                <td class="py-3 px-4">90</td>
+                                <td class="py-3 px-4">85</td>
+                                <td class="py-3 px-4">88</td>
+                                <td class="py-3 px-4">92</td>
+                                <td class="py-3 px-4">91</td>
+                                <td class="py-3 px-4" id="avg-jose"></td>
+                                <td class="py-3 px-4" id="status-jose"></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">Pedro</td>
+                                <td class="py-3 px-4">78</td>
+                                <td class="py-3 px-4">75</td>
+                                <td class="py-3 px-4">68</td>
+                                <td class="py-3 px-4">72</td>
+                                <td class="py-3 px-4">70</td>
+                                <td class="py-3 px-4" id="avg-pedro"></td>
+                                <td class="py-3 px-4" id="status-pedro"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">The IF Function: Making Decisions</h2>
+                <p class="text-gray-600 mb-4">The <code>IF</code> function checks a condition and returns one value if it's <code>TRUE</code> and another if it's <code>FALSE</code>. It helps us categorize data automatically.</p>
+                <div class="code-block text-sm mb-4">
+                    =IF(average_score >= 75, "Pass", "Fail")
+                </div>
+                <button onclick="calculateStatus()" class="px-6 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition-colors duration-200 shadow-lg">
+                    Show Status
+                </button>
+            </div>
+
+            <div class="lesson-card">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">COUNT and AVERAGEIF Functions: Analyzing Data</h2>
+                <p class="text-gray-600 mb-4">Now, let's use the power of two more functions to get insights from our data.</p>
+                <ul class="list-disc list-inside space-y-2 text-gray-600 mb-6">
+                    <li><code class="font-mono text-sm bg-gray-200 p-1 rounded-sm">COUNT(range)</code>: Counts the number of cells with a number in a specific range.</li>
+                    <li><code class="font-mono text-sm bg-gray-200 p-1 rounded-sm">AVERAGEIF(criteria_range, criterion, average_range)</code>: Averages values in a range based on a specific condition.</li>
+                </ul>
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="w-full md:w-1/2 p-4 bg-gray-100 rounded-lg shadow-sm">
+                        <h3 class="font-medium text-gray-800">Total Quizzes</h3>
+                        <div class="code-block text-sm my-2">
+                            =COUNT(B2:F5)
+                        </div>
+                        <p id="count-result" class="text-lg font-bold text-indigo-600">Click below to count...</p>
+                        <button onclick="countQuizzes()" class="mt-4 px-6 py-2 w-full bg-green-600 text-white rounded-full hover:bg-green-700 transition-colors duration-200 shadow-lg">
+                            Count Quizzes
+                        </button>
+                    </div>
+                    <div class="w-full md:w-1/2 p-4 bg-gray-100 rounded-lg shadow-sm">
+                        <h3 class="font-medium text-gray-800">Average of Passing Students</h3>
+                        <div class="code-block text-sm my-2">
+                            =AVERAGEIF(H2:H5, "Pass", G2:G5)
+                        </div>
+                        <p id="avg-pass-result" class="text-lg font-bold text-indigo-600">Click below to average...</p>
+                        <button onclick="averagePassing()" class="mt-4 px-6 py-2 w-full bg-green-600 text-white rounded-full hover:bg-green-700 transition-colors duration-200 shadow-lg">
+                            Average Pass Score
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            calculateAverage();
+        });
+
+        function calculateAverage() {
+            const students = ['juan', 'maria', 'jose', 'pedro'];
+            students.forEach(student => {
+                const row = document.getElementById('data-table').querySelector(`tbody tr:has(#avg-${student})`);
+                const scores = Array.from(row.querySelectorAll('td')).slice(1, 6).map(td => parseInt(td.textContent));
+                const sum = scores.reduce((a, b) => a + b, 0);
+                const average = (sum / scores.length).toFixed(1);
+                document.getElementById(`avg-${student}`).textContent = average;
+            });
+        }
+
+        function calculateStatus() {
+            const students = ['juan', 'maria', 'jose', 'pedro'];
+            students.forEach(student => {
+                const average = parseFloat(document.getElementById(`avg-${student}`).textContent);
+                const statusCell = document.getElementById(`status-${student}`);
+                if (average >= 75) {
+                    statusCell.textContent = "Pass";
+                    statusCell.classList.remove('text-red-500');
+                    statusCell.classList.add('text-green-500', 'font-semibold');
+                } else {
+                    statusCell.textContent = "Fail";
+                    statusCell.classList.remove('text-green-500');
+                    statusCell.classList.add('text-red-500', 'font-semibold');
+                }
+            });
+        }
+
+        function countQuizzes() {
+            const scores = Array.from(document.querySelectorAll('#data-table tbody td')).slice(1, -2).filter((_, i) => (i + 1) % 8 !== 0 && (i + 1) % 8 !== 7).map(td => parseInt(td.textContent));
+            const count = scores.filter(score => !isNaN(score)).length;
+            document.getElementById('count-result').textContent = `Total quizzes counted: ${count}`;
+        }
+
+        function averagePassing() {
+            const rows = document.getElementById('data-table').querySelectorAll('tbody tr');
+            let passingScores = [];
+            rows.forEach(row => {
+                const status = row.querySelector('td:last-child').textContent;
+                if (status === "Pass") {
+                    const average = parseFloat(row.querySelector('td:nth-child(7)').textContent);
+                    passingScores.push(average);
+                }
+            });
+
+            if (passingScores.length > 0) {
+                const sum = passingScores.reduce((a, b) => a + b, 0);
+                const average = (sum / passingScores.length).toFixed(1);
+                document.getElementById('avg-pass-result').textContent = `Average score of passing students: ${average}`;
+            } else {
+                document.getElementById('avg-pass-result').textContent = 'No passing students to average.';
+            }
+        }
+    </script>
+</body>
+</html>
